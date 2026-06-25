@@ -48,11 +48,11 @@ jobs:
   # test the crate
   linux-test:
     name: Test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest-large
     container:
       image: amd64/rust
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
         with:
           submodules: true
       - name: Setup Rust toolchain
@@ -71,11 +71,11 @@ jobs:
   # test compilation
   linux-features:
     name: Check Compilation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest-large
     container:
       image: amd64/rust
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
         with:
           submodules: true
       - name: Setup Rust toolchain
@@ -113,11 +113,11 @@ jobs:
   # test the parquet crate builds against wasm32 in stable rust
   wasm32-build:
     name: Build wasm32
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest-large
     container:
       image: amd64/rust
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
         with:
           submodules: true
       - name: Setup Rust toolchain
@@ -133,14 +133,14 @@ jobs:
 
   pyspark-integration-test:
     name: PySpark Integration Test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest-large
     strategy:
       matrix:
         rust: [ stable ]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c  # v4
         with:
           python-version: "3.10"
           cache: "pip"
@@ -167,11 +167,11 @@ jobs:
 
   clippy:
     name: Clippy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest-large
     container:
       image: amd64/rust
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
       - name: Setup Rust toolchain
         uses: ./.github/actions/setup-builder
       - name: Setup Clippy

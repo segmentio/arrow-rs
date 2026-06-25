@@ -36,14 +36,14 @@ on:
 jobs:
   clippy:
     name: Clippy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest-large
     container:
       image: amd64/rust
     defaults:
       run:
         working-directory: object_store
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
       - name: Setup Rust toolchain
         uses: ./.github/actions/setup-builder
       - name: Setup Clippy
@@ -74,14 +74,14 @@ jobs:
   # `cargo doc --workspace`
   docs:
     name: Rustdocs
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest-large
     defaults:
       run:
         working-directory: object_store
     env:
       RUSTDOCFLAGS: "-Dwarnings"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
       - name: Run cargo doc
         run: cargo doc --document-private-items --no-deps --workspace --all-features
 
@@ -90,7 +90,7 @@ jobs:
   # to service containers - https://github.com/orgs/community/discussions/26688
   linux-test:
     name: Emulator Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest-large
     defaults:
       run:
         working-directory: object_store
@@ -117,7 +117,7 @@ jobs:
       GOOGLE_SERVICE_ACCOUNT: "/tmp/gcs.json"
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
 
       - name: Configure Fake GCS Server (GCP emulation)
         # Custom image - see fsouza/fake-gcs-server#1164
@@ -155,14 +155,14 @@ jobs:
   # test the object_store crate builds against wasm32 in stable rust
   wasm32-build:
     name: Build wasm32
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest-large
     container:
       image: amd64/rust
     defaults:
       run:
         working-directory: object_store
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
         with:
           submodules: true
       - name: Setup Rust toolchain
